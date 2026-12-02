@@ -11,11 +11,15 @@
 <main>
     <section class="card">
         <h1>Cadastrar categoria</h1>
-        <p class="subtitle">Informe o nome da nova categoria.</p>
+        <p class="subtitle">Informe o nome e a descrição da nova categoria.</p>
         <form th:object="${categoria}" th:action="@{/categorias}" method="post">
             <label for="nome">Nome da categoria</label>
             <input id="nome" type="text" th:field="*{nome}"
                    placeholder="Ex.: Romance" required>
+
+            <label for="descricao">Descrição</label>
+            <input id="descricao" type="text" th:field="*{descricao}"
+                   placeholder="Ex.: Livros de ficção romântica">
             <div class="actions">
                 <button type="submit">Salvar categoria</button>
                 <a class="back" th:href="@{/categorias}">Cancelar</a>

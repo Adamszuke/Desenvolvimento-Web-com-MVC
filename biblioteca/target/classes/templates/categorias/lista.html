@@ -20,17 +20,18 @@
     <section class="card">
         <div class="table-wrap">
             <table>
-                <thead><tr><th>Nome</th><th>Ação</th></tr></thead>
+                <thead><tr><th>Nome</th><th>Descrição</th><th>Ação</th></tr></thead>
                 <tbody>
                     <tr th:each="categoria : ${categorias}">
                         <td th:text="${categoria.nome}"></td>
+                        <td th:text="${categoria.descricao}"></td>
                         <td>
                             <a class="btn-danger" th:href="@{/categorias/excluir/{id}(id=${categoria.id})}"
                                onclick="return confirm('Deseja realmente excluir esta categoria?');">Excluir</a>
                         </td>
                     </tr>
                     <tr th:if="${#lists.isEmpty(categorias)}">
-                        <td class="empty" colspan="2">Nenhuma categoria cadastrada.</td>
+                        <td class="empty" colspan="3">Nenhuma categoria cadastrada.</td>
                     </tr>
                 </tbody>
             </table>

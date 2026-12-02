@@ -21,7 +21,7 @@
         <div class="table-wrap">
             <table>
                 <thead>
-                    <tr><th>ID</th><th>Título</th><th>Autor</th><th>ISBN</th></tr>
+                    <tr><th>ID</th><th>Título</th><th>Autor</th><th>ISBN</th><th>Ações</th></tr>
                 </thead>
                 <tbody>
                     <tr th:each="livro : ${livros}">
@@ -29,9 +29,15 @@
                         <td th:text="${livro.titulo}"></td>
                         <td th:text="${livro.autor}"></td>
                         <td th:text="${livro.isbn}"></td>
+                        <td>
+                            <form th:action="@{/livros/excluir/{id}(id=${livro.id})}" method="post"
+                                  onsubmit="return confirm('Deseja realmente excluir este livro?');">
+                                <button class="delete" type="submit">Excluir</button>
+                            </form>
+                        </td>
                     </tr>
                     <tr th:if="${#lists.isEmpty(livros)}">
-                        <td class="empty" colspan="4">Nenhum livro cadastrado. Clique em “Cadastrar livro” para começar.</td>
+                        <td class="empty" colspan="5">Nenhum livro cadastrado. Clique em “Cadastrar livro” para começar.</td>
                     </tr>
                 </tbody>
             </table>

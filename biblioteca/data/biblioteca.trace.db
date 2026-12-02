@@ -1,0 +1,3 @@
+2026-12-02 15:13:31.762499-03:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "AUTORES" not found; SQL statement:
+select * FROM autores [42102-240]

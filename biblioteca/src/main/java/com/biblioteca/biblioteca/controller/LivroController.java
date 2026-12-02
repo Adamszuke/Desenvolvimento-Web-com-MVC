@@ -40,4 +40,12 @@ public class LivroController {
         return "redirect:/livros";
     }
 
+    @PostMapping("/excluir/{id}")
+    public String excluir(@PathVariable Long id) {
+        if (livroRepository.existsById(id)) {
+            livroRepository.deleteById(id);
+        }
+        return "redirect:/livros";
+    }
+
 }
